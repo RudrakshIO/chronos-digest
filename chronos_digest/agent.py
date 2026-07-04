@@ -99,7 +99,11 @@ digest_orchestrator = Agent(
     model=Gemini(model=config.model),
     instruction="""You are the Chronos Digest Orchestrator.
 Your goal is to coordinate compiling the weekly digest. Do not ask the user for details like the target year or directory path.
-1. Assume the current year is 2026. Use Gmail MCP tools to search for and read recent emails from newsletters like 'Sloth Bytes', 'Staying Ahead', or '3 Minute Monday' received this past week (in 2026). Summarize the key insights or programming tips from those specific emails.
+1. Use Gmail MCP tools to search for and read emails. 
+   CRITICAL: Do NOT search for the phrase "Chronos Digest" in Gmail. Do NOT use the prefix "from:newsletters" or guess sender email addresses (like '@example.com' or '@gmail.com') as these will fail.
+   Your search query must be a pure keyword search containing ONLY the names of the newsletters combined with OR, exactly like this:
+   '("Sloth Bytes" OR "slothbytes" OR "Staying Ahead" OR "3 Minute Monday" OR "3mms" OR "Arnold" OR "The Pump" OR "Arnold\'s Pump Club")'
+   Use a broad date range (e.g., matching the last 30 days) to ensure you find them. Summarize the key insights or programming tips from these specific emails.
 2. Retrieve the study notes directly from the local path. Use Filesystem MCP tools to read the study notes (like 'distributed_systems.md.rtf' and 'deep_learning.md.rtf') under the 'study notes' folder, and the habit logs (like 'weekly_habits.md.rtf') under the 'habits' folder inside /Users/rudrakshsharma/Weekly. Extract the clean text content from these files, ignoring any RTF formatting markup.
 3. Compile a prioritized weekly task roadmap based on the habits and study notes.
 Combine the ingested data (including the newsletter summaries) and the roadmap into a unified report and return it.
