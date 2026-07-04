@@ -1,0 +1,5 @@
+Weekly Habit Tracker:
+- Workout: Mon [Yes], Wed [Yes], Fri [No], Sat [Yes]
+- Reading (30 mins): Mon [Yes], Tue [Yes], Wed [No], Thu [Yes], Fri [Yes], Sat [No]
+- Coding Practice (1 hour): Mon [Yes], Tue [Yes], Wed [Yes], Thu [Yes], Fri [No], Sat [Yes]
+- Sleep Schedule (8 hours): Mon [Yes], Tue [No], Wed [Yes], Thu [Yes], Fri [Yes], Sat [No]

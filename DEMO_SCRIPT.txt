@@ -1,0 +1,44 @@
+[0:00 — HOOK]
+Welcome to the Chronos Digest demonstration. In today's fast-paced developer environment, trying to balance learning from technical newsletters, logging habits, and reviewing study notes can feel extremely fragmented and overwhelming. Chronos Digest solves this by automatically compiling a unified, privacy-first technical magazine and prioritized weekly learning roadmap.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+Chronos Digest is built on Google's ADK 2.0 framework and belongs to the Concierge Agent track. It securely accesses external and local resources to act as a personal chief editor for your Sunday morning productivity.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see from our cover banner, the project features three main pillars: Gmail newsletter ingestion, a sandboxed Filesystem MCP toolset, and a Human-In-The-Loop approval flow.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's trace the system's architecture. The workflow begins at the START node, which boots up our digest_orchestrator agent. This agent utilizes the sandboxed Filesystem MCP server to extract clean content from local notes in our study notes and habits directories. Simultaneously, it connects to the Gmail MCP server to search and summarize emails from newsletters like Sloth Bytes, Staying Ahead, and 3 Minute Monday. 
+The aggregated information is passed through the security_checkpoint functional node. The security checkpoint scrubs any PII or API credentials and checks for prompt injections. If an injection is detected, it routes immediately to the security_alert node and halts execution. If clean, the payload flows to the editor_in_chief agent, which compiles the newsletter summaries and notes into a beautifully designed Markdown magazine layout.
+Before writing to disk, the workflow stops at the human_review node. This uses ADK's RequestInput interrupt to pause the workflow, presenting a draft to the user. If approved, the write_digest node creates the final DIGEST.md file. If rejected, it routes to reject_node, keeping the local filesystem safe.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see this in action in the ADK Web UI playground. I will start a new session and send our prompt: "Generate my Sunday morning Chronos Digest."
+(pause)
+As the orchestrator begins, you can see it concurrently invoking search_emails to find newsletters from Sloth Bytes, Staying Ahead, and 3 Minute Monday, while also reading distributed_systems.md.rtf and deep_learning.md.rtf locally.
+(pause)
+Now, the security checkpoint performs its analysis, passing the clean data to the editor_in_chief. And here, the execution pauses! The workflow prompts me: "Do you approve saving this to DIGEST.md? (yes/no)".
+I will reply "yes" to approve the draft.
+(pause)
+The workflow resumes, executing the write_digest node, and displays the success message. Looking at my local workspace, the beautiful, structured publication DIGEST.md has been generated.
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+Under the hood, our security checkpoint node uses regular expressions to redact personal emails and passwords, and blocks unwhitelisted spam domain sources like spambot.com, printing a structured JSON audit log for observability. The Filesystem and Gmail MCP servers are fully integrated, enabling standard toolsets like read_multiple_files and search_emails to function seamlessly without manual API wrappers.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+Chronos Digest demonstrates how ADK 2.0 can coordinate complex, multi-source ingestion tasks while keeping the user's data secure and giving them final editorial approval. Thank you for watching!
